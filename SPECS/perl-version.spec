@@ -2,12 +2,17 @@ Name:           perl-version
 Epoch:          3
 Version:        0.99.07
 %global module_version 0.9907
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Perl extension for Version Objects
 License:        GPL+ or Artistic
 Group:          Development/Libraries
 URL:            http://search.cpan.org/dist/version/
 Source0:        http://www.cpan.org/authors/id/J/JP/JPEACOCK/version-%{module_version}.tar.gz
+# Support parsing tainted values, bug #1378885, in upstream 0.9908
+Patch0:         version-0.9907-Deal-with-certain-tiedscalars-e.g.-created-by-Readon.patch
+# Support stringifying version objects made from a tainted value, bug #1378885,
+# CPAN RT#118087
+Patch1:         version-0.9907-Stringify-tainted-version-object-on-perl-older-than-.patch
 BuildRequires:  perl
 BuildRequires:  perl(base)
 BuildRequires:  perl(Carp)
@@ -49,6 +54,8 @@ strongly urged to set 0.77 as a minimum in your code.
 
 %prep
 %setup -q -n version-%{module_version}
+%patch0 -p1
+%patch1 -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"
@@ -77,6 +84,9 @@ make test
 %{_mandir}/man3/version::Internals.3pm*
 
 %changelog
+* Tue Sep 27 2016 Petr Pisar <ppisar@redhat.com> - 3:0.99.07-3
+- Support making version objects from tainted strings (bug #1378885)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3:0.99.07-2
 - Mass rebuild 2014-01-24
 
