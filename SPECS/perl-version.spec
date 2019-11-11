@@ -9,7 +9,7 @@ Name:           perl-version
 Epoch:          6
 Version:        0.99.24
 %global module_version 0.9924
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Perl extension for Version Objects
 License:        GPL+ or Artistic
 URL:            http://search.cpan.org/dist/version/
@@ -101,6 +101,9 @@ make test
 %{_mandir}/man3/version::Internals.3pm*
 
 %changelog
+* Fri Mar 29 2019 Jitka Plesnikova <jplesnik@redhat.com> - 6:0.99.24-2
+- Rebuild with enable hardening (bug #1636329)
+
 * Fri Apr 20 2018 Jitka Plesnikova <jplesnik@redhat.com> - 6:0.99.24-1
 - 0.9924 bump
 
