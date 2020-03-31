@@ -2,7 +2,7 @@ Name:           perl-version
 Epoch:          3
 Version:        0.99.07
 %global module_version 0.9907
-Release:        3%{?dist}
+Release:        6%{?dist}
 Summary:        Perl extension for Version Objects
 License:        GPL+ or Artistic
 Group:          Development/Libraries
@@ -13,6 +13,9 @@ Patch0:         version-0.9907-Deal-with-certain-tiedscalars-e.g.-created-by-Rea
 # Support stringifying version objects made from a tainted value, bug #1378885,
 # CPAN RT#118087
 Patch1:         version-0.9907-Stringify-tainted-version-object-on-perl-older-than-.patch
+# Fix documentation about numify() and stringify() trailing zeros, bug #1483562,
+# CPAN RT#64635, CPAN RT#122858
+Patch2:         version-0.9907-doc_numify_stringify_trailing_zeros.patch
 BuildRequires:  perl
 BuildRequires:  perl(base)
 BuildRequires:  perl(Carp)
@@ -56,8 +59,10 @@ strongly urged to set 0.77 as a minimum in your code.
 %setup -q -n version-%{module_version}
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 %build
+export TZ=UTC
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}"
 make %{?_smp_mflags}
 
@@ -84,6 +89,17 @@ make test
 %{_mandir}/man3/version::Internals.3pm*
 
 %changelog
+* Mon Aug 12 2019 Petr Pisar <ppisar@redhat.com> - 3:0.99.07-6
+- Define time zone to correct a date in version::Internals manual page
+  (bug #1483562)
+
+* Mon Aug 12 2019 Petr Pisar <ppisar@redhat.com> - 3:0.99.07-5
+- Rebuild to correct a date in version::Internals manual page (bug #1483562)
+
+* Fri Mar 09 2018 Petr Pisar <ppisar@redhat.com> - 3:0.99.07-4
+- Fix documentation about numify() and stringify() trailing zeros
+  (bug #1483562)
+
 * Tue Sep 27 2016 Petr Pisar <ppisar@redhat.com> - 3:0.99.07-3
 - Support making version objects from tainted strings (bug #1378885)
 
